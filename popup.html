@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <title>WebNote</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- spine -->
+          <rect x="3" y="3" width="2.5" height="14" rx="1" fill="rgba(255,255,255,0.55)"/>
+          <!-- top line -->
+          <rect x="7.5" y="4.5" width="9" height="1.8" rx="0.9" fill="rgba(255,255,255,0.65)"/>
+          <!-- highlight line -->
+          <rect x="7.5" y="9.1" width="9" height="2.8" rx="1.4" fill="#facc15"/>
+          <!-- bottom line -->
+          <rect x="7.5" y="13.7" width="6.5" height="1.8" rx="0.9" fill="rgba(255,255,255,0.45)"/>
+        </svg>
+      </div>
+      <div>
+        <div class="title">WebNote</div>
+        <div id="metaSub" class="subtitle">—</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="pagesBtn" class="btn icon-btn" title="Not bıraktığım tüm sayfalar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      </button>
+      <button id="exportBtn" class="btn icon-btn" title="Dışa aktar" aria-haspopup="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+      <div id="exportMenu" class="menu" hidden>
+        <button data-fmt="pdf" class="menu-item">
+          <span class="m-ico">📄</span><span>PDF olarak yazdır</span>
+        </button>
+        <button data-fmt="md" class="menu-item">
+          <span class="m-ico">📝</span><span>Markdown (.md)</span>
+        </button>
+        <button data-fmt="html" class="menu-item">
+          <span class="m-ico">🌐</span><span>HTML (.html)</span>
+        </button>
+        <button data-fmt="json" class="menu-item">
+          <span class="m-ico">{ }</span><span>JSON (.json)</span>
+        </button>
+        <button data-fmt="txt" class="menu-item">
+          <span class="m-ico">📋</span><span>Düz metin (.txt)</span>
+        </button>
+        <div class="menu-sep"></div>
+        <button data-fmt="copy" class="menu-item">
+          <span class="m-ico">📎</span><span>Panoya kopyala</span>
+        </button>
+        <button data-fmt="all-json" class="menu-item">
+          <span class="m-ico">📦</span><span>Tüm sayfaları yedekle (JSON)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="searchbar">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input id="search" type="search" placeholder="Vurgu ya da notlarda ara…" />
+    <div id="filters" class="filters" title="Renge göre filtrele"></div>
+  </div>
+
+  <section id="list" class="list" aria-live="polite"></section>
+
+  <section id="pagesView" class="pages-view" hidden>
+    <div class="pages-head">
+      <button id="pagesBack" class="btn ghost" title="Geri">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>Geri</span>
+      </button>
+      <div class="pages-title">Not bıraktığım sayfalar</div>
+      <button id="pagesClearAll" class="btn ghost danger" title="Tüm sayfa kayıtlarını sil">Hepsini sil</button>
+    </div>
+    <div class="searchbar">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="pagesSearch" type="search" placeholder="Başlık veya URL'de ara…" />
+    </div>
+    <div id="pagesList" class="pages-list" aria-live="polite"></div>
+  </section>
+
+  <footer>
+    <span id="countLabel" class="hint">0 vurgu</span>
+    <button id="clearBtn" class="btn ghost danger" title="Bu sayfadaki tüm vurguları sil">Hepsini sil</button>
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
